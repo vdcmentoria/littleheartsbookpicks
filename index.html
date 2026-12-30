@@ -309,6 +309,24 @@
 </footer>
 
 <script>
+/* ORDEM DA LOJINHA — para mudar a ordem dos livros, basta reordenar esta lista
+   (o Felipe pode pedir no chat: "coloca X primeiro" e editamos só esta linha).
+   Livro fora da lista aparece depois, na ordem do array BOOKS. */
+var ORDER = [
+  "mama-prayed-for-you",
+  "good-night-god-is-near",
+  "good-night-little-light",
+  "god-made-you-just-like-this",
+  "mama-stay-until-im-brave",
+  "jesus-help-my-heart-be-still",
+  "my-best-friend-jesus",
+  "the-quiet-drum",
+  "good-morning-god-is-here",
+  "a-new-place-to-call-home",
+  "isaac-and-the-big-catch",
+  "what-happens-on-birthdays"
+];
+
 var BOOKS = [
   { id:"mama-prayed-for-you", title:"Mama Prayed for You", author:"Phillipe Vicenzi",
     cover:"assets/covers/mama-prayed-for-you.svg", ages:"Ages 3–7", pages:"30 pages",
@@ -328,7 +346,7 @@ var BOOKS = [
     desc:"Your child was made on purpose, just like this — in God's image, with gifts only they can bring to the world." },
   { id:"mama-stay-until-im-brave", title:"Mama, Stay Until I'm Brave", author:"Maria Isabel Machado",
     cover:"assets/covers/mama-stay-until-im-brave.svg", ages:"Ages 2–7", pages:"26 pages",
-    cats:["feelings","beginnings"], url:null, video:"https://youtu.be/wWlhLfJpdWs",
+    cats:["feelings","beginnings"], url:"https://www.amazon.com/dp/B0HYCPHBX5", video:"https://youtu.be/wWlhLfJpdWs",
     desc:"For the child who needs mama close a little longer — a sweet story about finding brave, one small step at a time." },
   { id:"jesus-help-my-heart-be-still", title:"Jesus, Help My Heart Be Still", author:"Phillipe Vicenzi",
     cover:"assets/covers/jesus-help-my-heart-be-still.svg", ages:"Ages 3–7", pages:"32 pages",
@@ -356,7 +374,7 @@ var BOOKS = [
     desc:"A little fisherman, a big day on the water, and a lesson in patience, trust and God's good surprises." },
   { id:"what-happens-on-birthdays", title:"What Happens on Birthdays?", author:"Maria Isabel Machado",
     cover:"assets/covers/what-happens-on-birthdays.svg", ages:"Ages 1–4", pages:"26 pages",
-    cats:["beginnings"], url:null, video:"https://youtu.be/H0J6xUdglAA",
+    cats:["beginnings"], url:"https://www.amazon.com/dp/B0HYCW5CJZ", video:"https://youtu.be/H0J6xUdglAA",
     desc:"Cake, candles and being celebrated — a joyful first look at birthdays through a toddler's eyes." }
 ];
 
@@ -364,6 +382,13 @@ var grid = document.getElementById("grid");
 var count = document.getElementById("count");
 
 function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");}
+
+BOOKS.sort(function(a,b){
+  var ia = ORDER.indexOf(a.id), ib = ORDER.indexOf(b.id);
+  if (ia === -1) ia = ORDER.length;
+  if (ib === -1) ib = ORDER.length;
+  return ia - ib;
+});
 
 grid.innerHTML = BOOKS.map(function(b,idx){
   var badge = b.url
